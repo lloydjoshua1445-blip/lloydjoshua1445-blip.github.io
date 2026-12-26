@@ -26,10 +26,9 @@ p{max-width:64ch}
 a{color:inherit;text-underline-offset:4px}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:flex-end}
 nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline}
-nav a:first-child{margin-right:auto}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
 .top{align-items:start}
 .stack>*+*{margin-top:18px}
@@ -98,7 +97,7 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
  .hero .planet{left:0}
 }
 @media(max-width:640px){
- nav{gap:0 15px}nav a{font-size:15px}nav a:first-child{flex-basis:100%;font-size:17px}
+ nav{gap:0 18px;justify-content:flex-start}nav a{font-size:16px}
  .cards,.skills{grid-template-columns:minmax(0,1fr)}
  
 }
@@ -116,7 +115,6 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
    <g fill="#c65c3c"><path d="M268 116a62 12 0 0 0 124 0a62 16 0 0 1-124 0zM604 138a36 7 0 0 0 72 0a36 10 0 0 1-72 0zM1330 122a70 13 0 0 0 140 0a70 18 0 0 1-140 0z"/></g>
   </svg> <div class="in">
   <nav aria-label="Main">
-   <a href="#top">Lloyd Zamora</a>
    <a href="#about">About</a>
    <a href="#projects">Projects</a>
    <a href="#skills">Skills</a>
