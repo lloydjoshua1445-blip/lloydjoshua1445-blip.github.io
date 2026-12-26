@@ -51,9 +51,7 @@ dl div+div{border-top:1px solid var(--rule)}
 dd{margin:0;text-align:right;font-weight:600;text-wrap:balance}
 dt{color:#bdb9dc;flex:none}
 .work{background:#171430}
-figure{margin:0}
 img{display:block;width:100%;height:auto;border-radius:8px}
-figcaption{font-size:15px;margin-top:10px}
 .filter{margin:40px 0 24px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .cards article{background:var(--card);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
@@ -182,16 +180,10 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
 
  <section class="band work" id="projects">
   <div class="in">
-   <div class="two">
-    <div class="stack">
+   <div class="stack">
      <h2>Projects</h2>
      <p>Robots, electronics and software, mostly in C++. Press play on the videos to see the hardware running.</p>
     </div>
-    <figure>
-     <img src="robots.jpg" width="835" height="629" alt="Two black and silver CSUNB VEX robots side by side behind two game controllers">
-     <figcaption>CSUNB robots and their controllers</figcaption>
-    </figure>
-   </div>
    <div class="row filter" role="group" aria-label="Filter projects">
     <button type="button" class="on" aria-pressed="true" data-f="all">All</button>
     <button type="button" aria-pressed="false" data-f="robots">Robots</button>
