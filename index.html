@@ -77,18 +77,19 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
 .flight{--h:clamp(400px,46.6vw,620px);display:flex;justify-content:center;overflow:hidden;padding:28px 0}
 .flight svg{flex:none;display:block;height:var(--h);width:auto;aspect-ratio:1200/560}
 .who{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.who:focus{outline:none}.who:focus-visible .act{filter:drop-shadow(0 0 5px var(--yellow))}
 .spin{transform-box:fill-box;transform-origin:center}
 .wave{transform-origin:20px 0}
-.flame{transform-origin:352px 335px;animation:flame .22s ease-in-out infinite alternate}
+.leg{animation:tap 2.6s ease-in-out infinite}.leg.b{animation-delay:-1.3s}:352px 335px;animation:flame .22s ease-in-out infinite alternate}
 .ship{animation:drift 5s ease-in-out infinite alternate}
 .float{animation:float 3.4s ease-in-out infinite alternate}
-@keyframes flame{from{transform:scaleX(.86)}}
+@keyframes tap{0%,76%,100%{transform:none}82%,94%{transform:translateY(-4px)}88%{transform:none}}{from{transform:scaleX(.86)}}
 @keyframes drift{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
 @keyframes float{from{transform:translateY(-4px) rotate(-5deg)}to{transform:translateY(5px) rotate(5deg)}}
 .bubble{pointer-events:none}
 .bubble text,.hint{font:700 21px Saira,"Segoe UI",sans-serif;text-anchor:middle}
 .said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.key{height:28px;background:#123a72 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28'%3E%3Cpath d='M0 24H40M0 4H40M6 24V10H32V18H16' fill='none' stroke='%23ffd23c' stroke-width='3'/%3E%3C/svg%3E") repeat-x center}
+.key{height:30px;background:#1b48b0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30'%3E%3Cpath d='M0 0H48V4H0ZM0 26H48V30H0Z' fill='%23c3202f'/%3E%3Cpath d='M0 4H48V6H0ZM0 24H48V26H0Z' fill='%23fff'/%3E%3Cpath transform='translate(24 15)' d='M0-7L1.7-2.3L6.7-2.2L2.7 .9L4.1 5.7L0 2.8L-4.1 5.7L-2.7 .9L-6.7-2.2L-1.7-2.3Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x center}
 .contact svg{display:block;width:min(100%,420px);margin:auto}
 @media(max-width:960px){.cards,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:920px){
@@ -101,7 +102,7 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
  .cards,.skills{grid-template-columns:minmax(0,1fr)}
  
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flame,.ship,.float{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flame,.ship,.float,.leg{animation:none}}
 </style>
 </head>
 <body>
@@ -282,9 +283,9 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
  </section>
 
  <section class="flight" aria-label="Rocket ship">
-  <svg viewBox="0 -20 1200 560" role="group" aria-label="Illustration of a rocket ship in space, with an astronaut named Lloyd floating on a tether and a green alien under a glass dome">
+  <svg viewBox="0 -20 1200 560" role="group" aria-label="Illustration of a rocket ship in space, with an astronaut named Lloyd floating on a tether and a rocky five-legged alien under a glass dome">
    <defs>
-    <pattern id="meander" width="24" height="18" patternUnits="userSpaceOnUse" x="392" y="384"><path d="M0 16H24M0 2H24M4 16V6H19V12H11" fill="none" stroke="#ffd23c" stroke-width="2.4"/></pattern>
+    <path id="star" d="M0-7L1.7-2.3L6.7-2.2L2.7 .9L4.1 5.7L0 2.8L-4.1 5.7L-2.7 .9L-6.7-2.2L-1.7-2.3Z"/>
     <clipPath id="globe"><circle cx="130" cy="150" r="88"/></clipPath>
    </defs>
    <g><circle cx="130" cy="150" r="100" fill="#8cc8ee" opacity=".2"/><circle cx="130" cy="150" r="88" fill="#2272b8"/>
@@ -292,12 +293,12 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
    <g><circle cx="1070" cy="410" r="62" fill="#dfe2e8"/><path d="M1106 359A62 62 0 0 1 1038 463A76 76 0 0 0 1106 359Z" fill="#a9adbb"/><g fill="#bcc0cc"><circle cx="1046" cy="396" r="12"/><circle cx="1074" cy="432" r="8"/><circle cx="1070" cy="374" r="6"/></g></g>
    <g class="ship">
     <g class="flame"><path d="M352 292Q270 300 222 335Q270 370 352 378Z" fill="#ff8a2b"/><path d="M352 306Q300 314 266 335Q300 356 352 364Z" fill="#ffd23c"/><path d="M352 320Q322 326 306 335Q322 344 352 350Z" fill="#fff"/></g>
-    <path d="M420 254L346 178H424L506 252ZM420 416L346 492H424L506 418Z" fill="#2f63d8"/><path d="M346 178H368L444 254H420ZM346 492H368L444 416H420Z" fill="#1b48b0"/>
+    <path d="M420 254L346 178H424L506 252ZM420 416L346 492H424L506 418Z" fill="#2f63d8"/><g fill="#fff"><use href="#star" transform="translate(424 210) scale(1.9)"/><use href="#star" transform="translate(424 460) scale(1.9)"/></g><path d="M346 178H368L444 254H420ZM346 492H368L444 416H420Z" fill="#1b48b0"/>
     <path d="M346 284H384V386H346Q356 335 346 284Z" fill="#343b58"/>
     <path d="M382 250H650C748 250 822 292 862 335C822 378 748 420 650 420H382Q364 335 382 250Z" fill="#f2f4f8"/>
     <path d="M373 360H836C790 396 724 420 650 420H382Q376 390 373 360Z" fill="#b9c0d4"/>
     <path d="M764 273C806 290 840 311 862 335C840 359 806 380 764 397Q780 335 764 273Z" fill="#c3202f"/><path d="M779 360H836C815 376 791 388 764 397Q775 378 779 360Z" fill="#8f1d28"/>
-    <path d="M381 384H730V402H383Z" fill="#1b48b0"/><path d="M392 384H728V402H392Z" fill="url(#meander)"/>
+    <path d="M377 374H650V408H381Z" fill="#fff"/><path d="M478 374H650V380.8H478ZM478 387.6H650V394.4H478ZM478 401.2H650V408H478Z" fill="#c3202f"/><path d="M377 374H478V408H381Z" fill="#1b48b0"/><g fill="#fff"><use href="#star" x="394" y="384"/><use href="#star" x="418" y="384"/><use href="#star" x="442" y="384"/><use href="#star" x="466" y="384"/><use href="#star" x="406" y="398"/><use href="#star" x="430" y="398"/><use href="#star" x="454" y="398"/></g><text x="700" y="402" text-anchor="middle" font-family="Saira,sans-serif" font-weight="700" font-size="32" fill="#1b48b0">USA</text>
     <rect x="420" y="280" width="60" height="82" rx="16" fill="#343b58"/><rect x="428" y="288" width="44" height="66" rx="10" fill="#0d0b1f"/><path d="M480 290l22-8v78l-22-8z" fill="#dfe2e8" stroke="#343b58" stroke-width="3"/>
     <g fill="#343b58"><circle cx="560" cy="322" r="28"/><circle cx="636" cy="322" r="28"/><circle cx="712" cy="322" r="28"/></g><g fill="#8fb4ff"><circle cx="560" cy="322" r="19"/><circle cx="636" cy="322" r="19"/><circle cx="712" cy="322" r="19"/></g><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M549 318a12 12 0 0 1 9-8M625 318a12 12 0 0 1 9-8M701 318a12 12 0 0 1 9-8"/></g>
     <path d="M450 304C400 270 520 240 470 186" fill="none" stroke="#ffd23c" stroke-width="4" stroke-linecap="round"/>
@@ -305,12 +306,16 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
      <g class="who" role="button" tabindex="0" aria-label="Alien, say hello">
       <rect x="-64" y="-106" width="128" height="112" fill="none" pointer-events="all"/>
       <g class="act">
-       <path d="M-12-72Q-20-84-18-92M12-72Q20-84 18-92" fill="none" stroke="#4f9d3c" stroke-width="4" stroke-linecap="round"/><circle cx="-18" cy="-93" r="5" fill="#ffd23c"/><circle cx="18" cy="-93" r="5" fill="#ffd23c"/>
-       <path d="M-22 2Q-24-34 0-34Q24-34 22 2Z" fill="#5fb948"/><path d="M-10 2Q-10-24 0-24Q10-24 10 2Z" fill="#b8e986"/>
-       <g class="wave"><path d="M16-18L36-28L40-44" fill="none" stroke="#5fb948" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
-       <path d="M-31-56C-31-84 31-84 31-56C31-38 14-28 0-28C-14-28-31-38-31-56Z" fill="#7bd45f"/>
-       <g class="eyes" fill="#17191d"><ellipse cx="-13" cy="-56" rx="9" ry="12" transform="rotate(-14 -13 -56)"/><ellipse cx="13" cy="-56" rx="9" ry="12" transform="rotate(14 13 -56)"/></g><g fill="#fff"><circle cx="-10" cy="-61" r="3"/><circle cx="16" cy="-61" r="3"/></g>
-       <path d="M-7-38Q0-32 7-38" fill="none" stroke="#17191d" stroke-width="3" stroke-linecap="round"/>
+       <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g class="leg"><path d="M-10-46L-24-34L-18-6" stroke="#7c4d32" stroke-width="9"/><path d="M-24-6H-12" stroke="#5a3724" stroke-width="6"/></g>
+        <g class="leg b"><path d="M10-46L24-34L18-6" stroke="#7c4d32" stroke-width="9"/><path d="M12-6H24" stroke="#5a3724" stroke-width="6"/></g>
+        <g class="leg b"><path d="M-20-52L-42-44L-46-7" stroke="#b97a4e" stroke-width="10"/><path d="M-20-52L-42-44" stroke="#d79c6c" stroke-width="4"/><path d="M-53-6H-40" stroke="#7c4d32" stroke-width="7"/></g>
+        <g class="leg"><path d="M20-50L42-42L46-7" stroke="#b97a4e" stroke-width="10"/><path d="M20-50L42-42" stroke="#d79c6c" stroke-width="4"/><path d="M40-6H53" stroke="#7c4d32" stroke-width="7"/></g>
+        <g class="wave" style="transform-origin:14px -58px"><path d="M14-58L30-66L20-79" stroke="#b97a4e" stroke-width="9"/><path d="M20-79L12-85M20-79L20-89M20-79L27-84" stroke="#f0c08f" stroke-width="5"/></g>
+       </g>
+       <path d="M-29-52L-20-70L-2-77L18-71L29-54L21-37L0-31L-20-37Z" fill="#b97a4e"/>
+       <path d="M-20-70L-2-77L18-71L4-59L-14-58Z" fill="#f0c08f"/><path d="M-29-52L-20-70L-14-58L-17-44L-20-37Z" fill="#d79c6c"/><path d="M18-71L29-54L21-37L9-43L4-59Z" fill="#935c39"/><path d="M-20-37L-17-44L9-43L21-37L0-31Z" fill="#7c4d32"/>
+       <path d="M-9-53L-3-49L-6-44M12-60L17-54" fill="none" stroke="#4a3228" stroke-width="2.5" stroke-linecap="round"/><g fill="#8ff5e2"><path d="M-7-70L-3-73L0-69L-4-66Z"/><path d="M-22-54L-19-57L-18-52Z"/><path d="M19-50L22-52L21-47Z"/></g>
       </g>
       <path d="M-64 0C-64-142 64-142 64 0Z" fill="#8fb4ff" fill-opacity=".22" stroke="#cfe0ff" stroke-width="4"/><path d="M-46-40Q-42-72-22-88" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
       <rect x="-72" y="-6" width="144" height="13" rx="6" fill="#343b58"/>
@@ -324,7 +329,7 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
        <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 40L-17 66M11 40L20 64" stroke="#dfe2e8" stroke-width="17"/><path d="M-22 74H-13M17 72H27" stroke="#2f63d8" stroke-width="14"/><path d="M-22 4L-40 24" stroke="#dfe2e8" stroke-width="15"/></g><circle cx="-42" cy="27" r="9" fill="#2f63d8"/>
        <g class="wave"><path d="M22 4L42-10L46-30" fill="none" stroke="#dfe2e8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="-35" r="9" fill="#2f63d8"/></g>
        <rect x="-25" y="-10" width="50" height="58" rx="15" fill="#f2f4f8"/><path d="M-25 34H25V38Q20 48 10 48H-10Q-20 48-25 38Z" fill="#b9c0d4"/>
-       <rect x="-16" y="8" width="32" height="20" rx="4" fill="#1b48b0"/><text y="23" text-anchor="middle" font-family="Saira,sans-serif" font-weight="700" font-size="15" fill="#fff">LZ</text>
+       <rect x="-16" y="8" width="32" height="20" rx="4" fill="#1b48b0"/><text y="23" text-anchor="middle" font-family="Saira,sans-serif" font-weight="700" font-size="15" fill="#fff">LZ</text><path d="M-9 33H9V44H-9Z" fill="#fff"/><path d="M-9 33H9V35.2H-9ZM-9 37.4H9V39.6H-9ZM-9 41.8H9V44H-9Z" fill="#c3202f"/><path d="M-9 33H-1V39.6H-9Z" fill="#1b48b0"/>
        <circle cy="-36" r="31" fill="#f2f4f8"/><rect x="-35" y="-44" width="8" height="17" rx="4" fill="#c3202f"/><rect x="27" y="-44" width="8" height="17" rx="4" fill="#c3202f"/>
        <ellipse cx="1" cy="-35" rx="23" ry="19" fill="#17255c"/><path d="M-14-37Q-11-48 2-49" fill="none" stroke="#8fb4ff" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="-27" r="3" fill="#8fb4ff"/>
       </g>
@@ -520,15 +525,15 @@ for(const b of tabs) b.addEventListener('click',()=>{
  addEventListener('resize',()=>{size();if(calm.matches)draw(1)});
  calm.addEventListener('change',start);
 }
-// Press the astronaut or the alien: they talk in English and Greek
+// Press them: the astronaut talks in English, the alien in its own made-up language
 {
  const land=document.querySelector('.flight svg'), bubble=land.querySelector('.bubble'), said=document.querySelector('.said');
  const box=bubble.querySelector('rect'), text=bubble.querySelector('text');
  const lines=[
-  [['Hello, Earthling!','en'],['Γεια σου, γήινε!','el'],['I come in peace!','en'],['Έρχομαι με ειρήνη!','el']],
-  [["Hi, I'm Lloyd!",'en'],['Γεια σου, είμαι ο Lloyd!','el'],['Want to fly a rocket?','en'],['Πάμε στα αστέρια!','el']]
+  [['Vreem zoh-zoh!','art'],['Skrr klik tuu?','art'],['Oomba kree-kree!','art'],['Zzt vool mimu!','art']],
+  [["Hi, I'm Lloyd!",'en'],['Want to fly a rocket?','en'],['3, 2, 1, liftoff!','en'],['To the stars!','en']]
  ];
- const moves=[{translate:['0 0','0 -9px','0 0','0 -9px','0 0']},{rotate:['0deg','360deg']}];
+ const moves=[{transform:['none','translate(-4px,-2px) rotate(-4deg)','translate(0,0)','translate(4px,-2px) rotate(4deg)','translate(0,0)','translate(-4px,-2px) rotate(-4deg)','none']},{rotate:['0deg','360deg']}];
  let who=null, until=0;
  const follow=()=>{
   if(!who||performance.now()>until){who=null;bubble.setAttribute('visibility','hidden');return}
@@ -544,8 +549,9 @@ for(const b of tabs) b.addEventListener('click',()=>{
    const w=text.getComputedTextLength()+28; box.setAttribute('x',-w/2); box.setAttribute('width',w);
    who=one; until=performance.now()+2800; if(idle)follow();
    if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    one.querySelector('.act').animate(moves[i],{duration:i?1100:650,easing:'ease-in-out'});
-    one.querySelector('.wave').animate({transform:['rotate(0)','rotate(-22deg)','rotate(14deg)','rotate(-22deg)','rotate(0)']},{duration:1100});
+    one.querySelectorAll('.leg').forEach((l,k)=>l.animate({translate:['0 0','0 -6px','0 0']},{duration:220,iterations:5,delay:k%2*110}));
+    one.querySelector('.act').animate(moves[i],{duration:1100,easing:'ease-in-out'});
+    one.querySelector('.wave').animate({transform:['rotate(0)','rotate(-22deg)',`rotate(${i*14}deg)`,'rotate(-22deg)','rotate(0)']},{duration:1100});
    }
   };
   one.addEventListener('click',hello);
