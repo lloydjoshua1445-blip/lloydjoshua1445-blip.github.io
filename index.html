@@ -3,64 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lloydjoshua1445-blip robotics</title>
-<meta name="description" content="VEX V5 robots, ESP32 wireless control and Arduino projects, written in C++.">
+<title>Lloyd Zamora</title>
+<meta name="description" content="Lloyd Zamora, electrical engineering student at CSU Northridge. VEX robots, ESP32 drone control and C++ projects.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c3202f'/%3E%3Ccircle cx='10' cy='22' r='5' fill='%23fff'/%3E%3Ccircle cx='23' cy='22' r='5' fill='%23fff'/%3E%3Cpath d='M8 14L24 7' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light;--red:#c3202f;--blue:#1b48b0;--ink:#17191d;--tile:#c4c8cb;--steel:#e3e7ea;--yellow:#ffd23c}
+:root{color-scheme:dark;--sky:#0d0b1f;--card:#221e40;--rule:#403a68;--mars:#a8432a;--blue:#1b48b0;--ink:#17191d;--tile:#c4c8cb;--yellow:#ffd23c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Saira,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+body{margin:0;background:radial-gradient(1.5px 1.5px at 40px 60px,#fff,#fff0),radial-gradient(1px 1px at 150px 190px,#cfd6ff,#cfd6ff00),radial-gradient(2px 2px at 260px 110px,#fff,#fff0),radial-gradient(1px 1px at 330px 280px,#fff,#fff0),radial-gradient(1.5px 1.5px at 90px 310px,#ffe9c9,#ffe9c900),radial-gradient(1px 1px at 210px 350px,#fff,#fff0),radial-gradient(1px 1px at 370px 40px,#cfd6ff,#cfd6ff00),var(--sky);background-size:400px 400px;color:#f1f1fa;font:17px/1.55 Saira,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
 .in{max-width:1180px;margin:auto}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(36px,5vw,52px);line-height:1.05;font-weight:700;text-wrap:balance}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(44px,5.2vw,68px);line-height:1;font-weight:700}
 h2{font-size:clamp(30px,3.6vw,42px);line-height:1.08;font-weight:700;text-wrap:balance}
-h3{font-size:25px;line-height:1.2;font-weight:700}
-p{max-width:62ch}
+h3{font-size:23px;line-height:1.2;font-weight:700}
+p{max-width:64ch}
 a{color:inherit;text-underline-offset:4px}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
 nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline}
 nav a:first-child{margin-right:auto}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.top{align-items:start}
 .stack>*+*{margin-top:18px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 button,.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;font:600 16px Saira,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;user-select:none}
 .btn.fill{background:#fff;color:var(--ink);border-color:#fff}
-button:hover,.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.hero{background:linear-gradient(var(--red) 0 78%,var(--tile) 78%);color:#fff;padding-top:12px;padding-bottom:36px}
+button:hover,.btn:hover,button.on{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.hero{position:relative;overflow:hidden;padding-top:12px;padding-bottom:36px}
+.hero .in{position:relative}
+.hero .ground{position:absolute;left:0;bottom:0;width:100%;height:225px}
+.scene{position:relative}
+.hero .planet{position:absolute;left:-10%;top:0;width:26%}
 .hero .two{margin-top:12px}
+.hero .stack{align-self:start;padding-top:clamp(16px,4vw,56px)}
 .hero svg{display:block;width:100%;height:auto}
-.pad{color:var(--ink);justify-content:center;margin-top:8px}
-.small{font-size:15px}
-.robots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:40px}
-.robots article{border-top:6px solid var(--red);padding-top:20px}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:20px 0}
-dt{font-weight:600}dd{margin:0}
-.clip{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
-.clip>div{flex:1 1 230px}
-video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:var(--ink);border-radius:8px}
-.clip video{flex:0 1 230px;width:230px}
-figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:8px}
+.line{font-size:clamp(21px,2.3vw,27px);line-height:1.25;font-weight:600;text-wrap:balance}
+.pad{justify-content:center;margin-top:8px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 28px;margin:0}
+dt,dd{padding:11px 0;border-top:1px solid var(--rule);margin:0}
+dt{font-weight:600}
+.work{background:#171430}
+figure{margin:0}
+img{display:block;width:100%;height:auto;border-radius:8px}
 figcaption{font-size:15px;margin-top:10px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:center}
+.filter{margin:40px 0 24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cards article{background:var(--card);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.cards video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--ink)}
+.cards svg{display:block;width:100%;aspect-ratio:4/3}
+.body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;font-weight:600;color:#a9c3ff}
+.body a{margin-top:auto;font-weight:600;align-self:flex-start;padding:6px 0}
 .radio{background:var(--blue);color:#fff}
-.radio svg{display:block;width:min(100%,360px);margin:auto}
+.radio svg{display:block;width:min(100%,340px);margin:auto}
 label{font-weight:600;display:block}
 input[type=range]{width:100%;height:44px;accent-color:var(--yellow);margin:0}
 output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:36px}
-.arm{background:var(--tile)}
-.arm svg{display:block;width:100%;height:auto}
-footer{background:var(--ink);color:#fff}
-@media(max-width:640px){nav a:first-child{flex-basis:100%}}
-@media(max-width:760px){
- .two,.robots{grid-template-columns:minmax(0,1fr)}
- .hero{background:linear-gradient(var(--red) 0 calc(100% - 150px),var(--tile) calc(100% - 150px))}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:32px}
+.skills ul{list-style:none;padding:0;margin-top:12px}
+.skills li{padding:7px 0;border-top:1px solid var(--rule)}
+.contact{background:linear-gradient(#0d0b1f00,#17255c);padding-bottom:24px}
+.earth{display:block;width:100%;height:max(300px,24.4vw);background:linear-gradient(#17255c,#4f8fd6)}
+.key{height:28px;background:#123a72 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28'%3E%3Cpath d='M0 24H40M0 4H40M6 24V10H32V18H16' fill='none' stroke='%23ffd23c' stroke-width='3'/%3E%3C/svg%3E") repeat-x center}
+.contact svg{display:block;width:min(100%,420px);margin:auto}
+footer{background:var(--sky);padding:24px max(5vw,16px);font-size:15px}
+@media(max-width:960px){.cards,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){
+ .two{grid-template-columns:minmax(0,1fr)}
+ .hero .stack{padding-top:8px}
+ .hero .planet{left:0}
+}
+@media(max-width:640px){
+ nav{gap:0 15px}nav a{font-size:15px}nav a:first-child{flex-basis:100%;font-size:17px}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ 
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -68,45 +90,60 @@ footer{background:var(--ink);color:#fff}
 <body>
 
 <header class="band hero" id="top">
- <div class="in">
+  <svg class="ground" viewBox="0 0 1600 225" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+   <path d="M0 58C120 20 220 24 340 52S560 14 700 30S960 66 1090 44S1300 8 1420 26S1540 50 1600 44V225H0Z" fill="#7d3a3f"/>
+   <path d="M0 84Q220 46 460 74T900 62T1300 78T1600 60V225H0Z" fill="#a8432a"/>
+   <path d="M0 168Q300 136 640 164T1200 156T1600 174V225H0Z" fill="#8f3622"/>
+   <g fill="#7a2c1c"><ellipse cx="330" cy="116" rx="62" ry="12"/><ellipse cx="640" cy="138" rx="36" ry="7"/><ellipse cx="1400" cy="122" rx="70" ry="13"/></g>
+   <g fill="#c65c3c"><path d="M268 116a62 12 0 0 0 124 0a62 16 0 0 1-124 0zM604 138a36 7 0 0 0 72 0a36 10 0 0 1-72 0zM1330 122a70 13 0 0 0 140 0a70 18 0 0 1-140 0z"/></g>
+  </svg> <div class="in">
   <nav aria-label="Main">
-   <a href="#top">lloydjoshua1445-blip</a>
-   <a href="#robots">Robots</a>
-   <a href="#wireless">Wireless</a>
-   <a href="#arm">Servo arm</a>
-   <a href="#icpc">ICPC</a>
+   <a href="#top">Lloyd Zamora</a>
+   <a href="#about">About</a>
+   <a href="#projects">Projects</a>
+   <a href="#skills">Skills</a>
+   <a href="#contact">Contact</a>
   </nav>
   <div class="two">
    <div class="stack">
-    <h1>I like to make robots and electronics</h1>
-    <p>Two VEX V5 robots, a wireless motor controller for a drone, and a five-finger servo arm.</p>
+    <h1>Lloyd Zamora</h1>
+    <p class="line">I like to make robots and electronics</p>
+    <p>Electrical engineering student at CSU Northridge, class of 2028.</p>
     <div class="row">
-     <a class="btn fill" href="#robots">See the projects</a>
+     <a class="btn fill" href="#projects">See my projects</a>
+     <a class="btn" href="https://www.linkedin.com/in/lloyd-zamora-16bb9b435/">LinkedIn</a>
      <a class="btn" href="https://github.com/lloydjoshua1445-blip">GitHub</a>
     </div>
    </div>
-   <div>
+   <div class="scene">
+  <svg class="planet" viewBox="0 0 200 140" aria-hidden="true">
+   <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cfa0"/><stop offset="1" stop-color="#b8697a"/></linearGradient></defs>
+   <path d="M20 96A84 20 -18 0 1 180 44" fill="none" stroke="#8d7fc0" stroke-width="7"/>
+   <circle cx="100" cy="70" r="46" fill="url(#pg)"/>
+   <path d="M131 36A46 46 0 0 1 77 110A56 56 0 0 0 131 36Z" fill="#6d3a63" opacity=".55"/>
+   <path d="M20 96A84 20 -18 0 0 180 44" fill="none" stroke="#d9cdf5" stroke-width="7"/>
+  </svg>
     <svg viewBox="70 0 550 420" role="img" aria-label="Illustration of a wheeled robot with a lift and a claw">
-     <ellipse cx="290" cy="402" rx="215" ry="11" fill="#8d9297"/>
+     <ellipse cx="290" cy="402" rx="215" ry="11" fill="#6a2516"/>
      <path d="M170 300V130h24v170M212 300V130h24v170" fill="#aeb6bc"/>
      <path d="M188 130h6v170h-6zM230 130h6v170h-6z" fill="#7c858c"/>
      <g stroke-linecap="round">
       <line id="a1" x1="203" y1="150" x2="473" y2="150" stroke="#e3e7ea" stroke-width="18"/>
       <line id="a2" x1="203" y1="200" x2="473" y2="200" stroke="#b9c1c7" stroke-width="18"/>
      </g>
-     <g fill="#17191d"><circle cx="203" cy="150" r="7"/><circle cx="203" cy="200" r="7"/></g>
+     <g fill="#343b58"><circle cx="203" cy="150" r="7"/><circle cx="203" cy="200" r="7"/></g>
      <g id="end" transform="translate(473 150)">
       <rect x="-13" y="-16" width="26" height="82" rx="5" fill="#e3e7ea"/>
       <rect x="5" y="-16" width="8" height="82" rx="4" fill="#929ba2"/>
-      <circle r="6" fill="#17191d"/><circle cy="50" r="6" fill="#17191d"/>
-      <rect x="13" y="10" width="34" height="30" rx="4" fill="#17191d"/>
+      <circle r="6" fill="#343b58"/><circle cy="50" r="6" fill="#343b58"/>
+      <rect x="13" y="10" width="34" height="30" rx="4" fill="#343b58"/>
       <path id="j1" d="M40 18L66 -8H112V5H72L50 27Z" fill="#ffd23c" transform="rotate(0 44 20)"/>
       <path id="j2" d="M40 32L66 58H112V45H72L50 23Z" fill="#e0aa12" transform="rotate(0 44 30)"/>
      </g>
      <rect x="112" y="292" width="310" height="58" rx="6" fill="#e3e7ea"/>
      <path d="M112 330h310v14a6 6 0 0 1-6 6H118a6 6 0 0 1-6-6z" fill="#9da6ad"/>
      <g fill="#717a81"><circle cx="132" cy="311" r="5"/><circle cx="160" cy="311" r="5"/><circle cx="374" cy="311" r="5"/><circle cx="402" cy="311" r="5"/></g>
-     <rect x="258" y="248" width="104" height="60" rx="6" fill="#17191d"/><rect x="268" y="257" width="70" height="42" rx="2" fill="#8fb4ff"/>
+     <rect x="258" y="248" width="104" height="60" rx="6" fill="#343b58"/><rect x="268" y="257" width="70" height="42" rx="2" fill="#8fb4ff"/>
      <g id="wheels"></g>
     </svg>
     <div class="row pad">
@@ -120,45 +157,111 @@ footer{background:var(--ink);color:#fff}
 </header>
 
 <main>
- <section class="band" id="robots">
+ <section class="band" id="about">
+  <div class="in two top">
+   <div class="stack">
+    <h2>About me</h2>
+    <p>I'm studying electrical engineering at CSU Northridge, after earning an associate degree in computer science at Crafton Hills College. That mix is what I enjoy most: writing the code, then wiring up the hardware it runs on.</p>
+    <p>I program VEX robots in C++, and I'm building the motor controls for a drone. I also repair computers and electronics, solder and weld.</p>
+   </div>
+   <dl>
+    <dt>School</dt><dd>CSU Northridge</dd>
+    <dt>Degree</dt><dd>B.S. Electrical Engineering, expected 2028</dd>
+    <dt>Before that</dt><dd>A.S. Computer Science, Crafton Hills College, 2026</dd>
+    <dt>Working on</dt><dd>ESP32 drone motor control</dd>
+    <dt>Languages</dt><dd>English, Tagalog, Spanish, Japanese</dd>
+   </dl>
+  </div>
+ </section>
+
+ <section class="band work" id="projects">
   <div class="in">
    <div class="two">
     <div class="stack">
-     <h2>Two robots for VEX V5</h2>
-     <p>Both are built on <a href="https://github.com/EZ-Robotics/EZ-Template">EZ-Template</a> and PROS.</p>
+     <h2>Projects</h2>
+     <p>Robots, electronics and software, mostly in C++. Press play on the videos to see the hardware running.</p>
     </div>
     <figure>
      <img src="robots.jpg" width="835" height="629" alt="Two black and silver VEX robots with CSUNR plates, side by side behind two game controllers">
      <figcaption>CSUNR robots and their controllers</figcaption>
     </figure>
    </div>
-   <div class="robots">
-    <article>
-     <div class="clip">
-     <video controls muted playsinline preload="none" poster="robot1.jpg" width="720" height="1280" aria-label="Robot 1 raising and lowering its lift"><source src="robot1.mp4" type="video/mp4"></video>
-     <div>
-     <h3>CSUN Robot 1</h3>
-     <dl>
-      <dt>Drive</dt><dd>Eight motors, tank control</dd>
-      <dt>Lift</dt><dd>Four motors, with software limits that stop it at the top and bottom</dd>
-      <dt>Autonomous</dt><dd>A test routine that drives, turns, swings and cycles the lift</dd>
-     </dl>
-     <a href="https://github.com/lloydjoshua1445-blip/CSUNROBOT_1_UPDATED">Robot 1 code</a>
-     </div>
+   <div class="row filter" role="group" aria-label="Filter projects">
+    <button type="button" class="on" aria-pressed="true" data-f="all">All</button>
+    <button type="button" aria-pressed="false" data-f="robots">Robots</button>
+    <button type="button" aria-pressed="false" data-f="electronics">Electronics</button>
+    <button type="button" aria-pressed="false" data-f="software">Software</button>
+   </div>
+   <div class="cards">
+    <article data-k="robots">
+     <video controls muted playsinline preload="none" poster="robot1.jpg" aria-label="Robot 1 raising and lowering its lift"><source src="robot1.mp4" type="video/mp4"></video>
+     <div class="body">
+      <h3>CSUN Robot 1</h3>
+      <ul class="tags"><li>VEX V5</li><li>C++</li><li>PROS</li><li>EZ-Template</li></ul>
+      <p>Eight-motor drive and a four-motor lift with software limits at the top and bottom. A test routine drives, turns and cycles the lift with no driver.</p>
+      <a href="https://github.com/lloydjoshua1445-blip/CSUNROBOT_1_UPDATED">Robot 1 code</a>
      </div>
     </article>
-    <article>
-     <div class="clip">
-     <video controls muted playsinline preload="none" poster="robot2.jpg" width="720" height="1280" aria-label="Robot 2 driving, raising its lift and moving its claw"><source src="robot2.mp4" type="video/mp4"></video>
-     <div>
-     <h3>CSUN Robot 2</h3>
-     <dl>
-      <dt>Drive</dt><dd>Six motors, tank control</dd>
-      <dt>Lift</dt><dd>Two motors, held on the controller's shoulder buttons</dd>
-      <dt>Claw</dt><dd>Pneumatic, toggled from the controller</dd>
-     </dl>
-     <a href="https://github.com/lloydjoshua1445-blip/CSUN_ROBOT_BLACK2">Robot 2 code</a>
+    <article data-k="robots">
+     <video controls muted playsinline preload="none" poster="robot2.jpg" aria-label="Robot 2 driving, raising its lift and moving its claw"><source src="robot2.mp4" type="video/mp4"></video>
+     <div class="body">
+      <h3>CSUN Robot 2</h3>
+      <ul class="tags"><li>VEX V5</li><li>C++</li><li>PROS</li><li>Pneumatics</li></ul>
+      <p>Six-motor drive, a two-motor lift and a pneumatic claw, all run from the controller. Also built on EZ-Template.</p>
+      <a href="https://github.com/lloydjoshua1445-blip/CSUN_ROBOT_BLACK2">Robot 2 code</a>
      </div>
+    </article>
+    <article data-k="electronics">
+     <video controls muted playsinline preload="none" poster="motor.jpg" aria-label="A joystick and a small motor wired to breadboards"><source src="motor.mp4" type="video/mp4"></video>
+     <div class="body">
+      <h3>Drone motor control, in progress</h3>
+      <ul class="tags"><li>ESP32</li><li>433 MHz radio</li><li>ESCs</li><li>C++</li></ul>
+      <p>An ESP32 reads two joysticks and sends throttle, roll, pitch and yaw by radio, with a checksum on each packet. An Arduino Uno R4 bench test drives four ESC channels to troubleshoot RS-2205 brushless motors.</p>
+      <a href="#wireless">Try the signal cutoff</a>
+     </div>
+    </article>
+    <article data-k="electronics robots">
+     <svg viewBox="20 -35 480 360" style="background:#c4c8cb" role="img" aria-label="Illustration of a mechanical hand with five fingers">
+    <g fill="#fff"><rect x="150" y="62" width="38" height="130" rx="19"/><rect x="204" y="26" width="38" height="166" rx="19"/><rect x="258" y="14" width="38" height="178" rx="19"/><rect x="312" y="34" width="38" height="158" rx="19"/><rect x="66" y="150" width="38" height="120" rx="19" transform="translate(36 8) rotate(-42 85 210)"/></g>
+    <g fill="#959ca1"><rect x="150" y="120" width="38" height="7"/><rect x="204" y="98" width="38" height="7"/><rect x="258" y="92" width="38" height="7"/><rect x="312" y="104" width="38" height="7"/></g>
+    <path d="M140 178H360V262Q360 300 322 300H178Q140 300 140 262Z" fill="#17191d"/>
+    <g fill="#1b48b0"><rect x="150" y="186" width="38" height="46" rx="4"/><rect x="204" y="186" width="38" height="46" rx="4"/><rect x="258" y="186" width="38" height="46" rx="4"/><rect x="312" y="186" width="38" height="46" rx="4"/><rect x="150" y="244" width="46" height="38" rx="4"/></g>
+    <g fill="#fff"><circle cx="169" cy="202" r="8"/><circle cx="223" cy="202" r="8"/><circle cx="277" cy="202" r="8"/><circle cx="331" cy="202" r="8"/><circle cx="166" cy="263" r="8"/></g>
+   </svg>
+     <div class="body">
+      <h3>Five-finger servo arm</h3>
+      <ul class="tags"><li>Arduino Uno R4</li><li>Servos</li><li>C++</li></ul>
+      <p>Five servos, one for each finger, moving together on a timed loop.</p>
+      <a href="https://github.com/lloydjoshua1445-blip/Servo-Arm">Servo arm code</a>
+     </div>
+    </article>
+    <article data-k="software">
+     <svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a bird flying toward the Spanish words gato and perro, with the English word cat above">
+      <rect width="400" height="300" fill="#8fc7f2"/><path d="M0 262h400v38H0z" fill="#dcbf72"/><path d="M0 252h400v12H0z" fill="#5fa443"/>
+      <g fill="#3f8a35"><path d="M268 0h84v44h-84zM268 118h84v42h-84zM268 226h84v28h-84z"/></g>
+      <g fill="#5fae4c"><path d="M260 32h100v14H260zM260 112h100v14H260zM260 152h100v14H260zM260 220h100v14H260z"/></g>
+      <rect x="22" y="22" width="104" height="48" rx="8" fill="#fff"/>
+      <g font-family="Saira,Segoe UI,sans-serif" font-weight="700" font-size="25" fill="#17191d" text-anchor="middle"><text x="74" y="55">cat</text><text x="310" y="87">gato</text><text x="310" y="202">perro</text></g>
+      <ellipse cx="140" cy="140" rx="42" ry="33" fill="#ffd23c"/><path d="M101 150a42 33 0 0 0 78 0q-38 16-78 0z" fill="#e3ab1b"/>
+      <ellipse cx="117" cy="143" rx="22" ry="14" fill="#fff"/><circle cx="160" cy="128" r="12" fill="#fff"/><circle cx="164" cy="128" r="5" fill="#17191d"/><path d="M174 137l34 8-34 11z" fill="#c3202f"/>
+     </svg>
+     <div class="body">
+      <h3>Word-matching bird game, 2025</h3>
+      <ul class="tags"><li>C++</li><li>Team project</li></ul>
+      <p>A game in the style of Flappy Bird. An English word appears on screen, and you steer the bird into the Spanish word that matches.</p>
+     </div>
+    </article>
+    <article data-k="software">
+     <svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a footprint beside bars that add up to a total">
+      <rect width="400" height="300" fill="#1b48b0"/>
+      <g fill="#fff"><path d="M92 122c34-10 58 16 54 52-3 24-16 34-14 58 2 26-14 40-32 38-20-2-28-22-24-44 4-20-8-32-10-54-2-26 8-44 26-50z"/><ellipse cx="78" cy="94" rx="17" ry="22"/><ellipse cx="110" cy="82" rx="12" ry="16"/><ellipse cx="134" cy="88" rx="10" ry="14"/><ellipse cx="153" cy="101" rx="9" ry="12"/><ellipse cx="166" cy="118" rx="8" ry="10"/></g>
+      <g fill="#8fb1f5"><rect x="214" y="196" width="34" height="64"/><rect x="260" y="158" width="34" height="102"/><rect x="306" y="120" width="34" height="140"/></g>
+      <rect x="352" y="56" width="26" height="204" fill="#ffd23c"/><rect x="204" y="260" width="184" height="5" fill="#fff"/>
+     </svg>
+     <div class="body">
+      <h3>Carbon footprint calculator, 2024</h3>
+      <ul class="tags"><li>C++</li><li>Built with a partner</li></ul>
+      <p>Adds up how much carbon a person's habits produce and shows them the total, to raise awareness.</p>
      </div>
     </article>
    </div>
@@ -167,7 +270,6 @@ footer{background:var(--ink);color:#fff}
 
  <section class="band radio" id="wireless">
   <div class="in two">
-   <div class="pair">
    <svg viewBox="0 0 360 360" role="img" aria-label="Illustration of a propeller on a motor">
     <circle cx="180" cy="180" r="168" fill="#173d96"/>
     <g id="prop">
@@ -177,11 +279,9 @@ footer{background:var(--ink);color:#fff}
     </g>
     <circle cx="180" cy="180" r="27" fill="#17191d"/><circle cx="180" cy="180" r="10" fill="#ffd23c"/>
    </svg>
-   <video controls muted playsinline preload="none" poster="motor.jpg" width="720" height="1280" aria-label="A joystick and a small motor wired to breadboards"><source src="motor.mp4" type="video/mp4"></video>
-   </div>
    <div class="stack">
     <h2>Lose the signal and the motor stops</h2>
-    <p>Two ESP32 boards talk over ESP-NOW. One reads a joystick and sends the throttle. The other drives a brushed motor, and shuts it off if nothing arrives for 250 milliseconds.</p>
+    <p>This is the safety rule from my wireless motor code on GitHub. That version links two ESP32 boards over ESP-NOW: one reads a joystick, and the other drives a brushed motor. If nothing arrives for 250 milliseconds, the motor shuts off.</p>
     <p>It won't restart until the throttle returns to zero. Try it:</p>
     <div>
      <label for="thr">Throttle</label>
@@ -194,39 +294,80 @@ footer{background:var(--ink);color:#fff}
   </div>
  </section>
 
- <section class="band arm" id="arm">
-  <div class="in two">
-   <div class="stack">
-    <h2>Five servos, one for each finger</h2>
-    <p>An Arduino UNO R4 Minima moves all five fingers of the arm together, back and forth, once a second.</p>
-    <a href="https://github.com/lloydjoshua1445-blip/Servo-Arm">Servo arm code</a>
+ <section class="band" id="skills">
+  <div class="in">
+   <h2>Skills</h2>
+   <div class="skills">
+    <div><h3>Programming</h3><ul><li>C++</li><li>Python</li><li>LaTeX</li><li>Machine learning</li></ul></div>
+    <div><h3>Hardware</h3><ul><li>Circuits</li><li>Soldering</li><li>Welding</li><li>Computer and electronics repair</li></ul></div>
+    <div><h3>Boards and robots</h3><ul><li>ESP32</li><li>Arduino</li><li>VEX V5</li><li>Motors, ESCs and servos</li></ul></div>
+    <div><h3>Design and tools</h3><ul><li>KiCad</li><li>Onshape</li><li>AutoCAD</li><li>GitHub and VS Code</li></ul></div>
    </div>
-   <svg viewBox="0 0 520 300" role="img" aria-label="Illustration of a mechanical hand with five fingers">
-    <g fill="#fff"><rect x="150" y="62" width="38" height="130" rx="19"/><rect x="204" y="26" width="38" height="166" rx="19"/><rect x="258" y="14" width="38" height="178" rx="19"/><rect x="312" y="34" width="38" height="158" rx="19"/><rect x="66" y="150" width="38" height="120" rx="19" transform="translate(36 8) rotate(-42 85 210)"/></g>
-    <g fill="#959ca1"><rect x="150" y="120" width="38" height="7"/><rect x="204" y="98" width="38" height="7"/><rect x="258" y="92" width="38" height="7"/><rect x="312" y="104" width="38" height="7"/></g>
-    <path d="M140 178H360V262Q360 300 322 300H178Q140 300 140 262Z" fill="#17191d"/>
-    <g fill="#1b48b0"><rect x="150" y="186" width="38" height="46" rx="4"/><rect x="204" y="186" width="38" height="46" rx="4"/><rect x="258" y="186" width="38" height="46" rx="4"/><rect x="312" y="186" width="38" height="46" rx="4"/><rect x="150" y="244" width="46" height="38" rx="4"/></g>
-    <g fill="#fff"><circle cx="169" cy="202" r="8"/><circle cx="223" cy="202" r="8"/><circle cx="277" cy="202" r="8"/><circle cx="331" cy="202" r="8"/><circle cx="166" cy="263" r="8"/></g>
-   </svg>
   </div>
  </section>
+
  <section class="band" id="icpc">
   <div class="in two">
    <div class="stack">
     <h2>Programming with a team at ICPC 2023</h2>
     <p>My team at the International Collegiate Programming Contest on October 28, 2023.</p>
    </div>
-   <img src="icpc.jpg" width="1200" height="1068" loading="lazy" alt="Ten people smiling in a group photo labeled ICPC 2023, Crafton Hills College, most of them in yellow contest shirts" style="display:block;width:100%;height:auto;border-radius:8px">
+   <img src="icpc.jpg" width="1200" height="1068" loading="lazy" alt="Ten people smiling in a group photo labeled ICPC 2023, Crafton Hills College, most of them in yellow contest shirts">
   </div>
  </section>
+
+ <section class="band contact" id="contact">
+  <div class="in two">
+   <div class="stack">
+   <h2>Want to build something or talk robots?</h2>
+   <p>Email is the best way to reach me.</p>
+   <div class="row">
+    <a class="btn fill" href="mailto:lloyd.joshua1445@gmail.com">lloyd.joshua1445@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/lloyd-zamora-16bb9b435/">LinkedIn</a>
+     <a class="btn" href="https://github.com/lloydjoshua1445-blip">GitHub</a>
+   </div>
+   </div>
+   <svg viewBox="0 0 420 300" role="img" aria-label="Illustration of a rocket flying past the Moon">
+    <circle cx="318" cy="92" r="66" fill="#dfe2e8"/><path d="M356 38A66 66 0 0 1 284 149A80 80 0 0 0 356 38Z" fill="#a9adbb"/>
+    <g fill="#bcc0cc"><circle cx="292" cy="76" r="13"/><circle cx="322" cy="112" r="9"/><circle cx="318" cy="54" r="7"/></g>
+    <g transform="translate(168 176) rotate(48)">
+     <path d="M-15 62Q-22 104 0 138Q22 104 15 62Z" fill="#ffd23c"/><path d="M-8 62Q-10 88 0 108Q10 88 8 62Z" fill="#fff"/>
+     <path d="M-26 22L-54 66L-22 58ZM26 22L54 66L22 58Z" fill="#2f63d8"/>
+     <path d="M0-104C34-66 36 0 24 62H-24C-36 0-34-66 0-104Z" fill="#f2f4f8"/><path d="M0-104C34-66 36 0 24 62H6C18 0 18-60 0-104Z" fill="#b9c0d4"/>
+     <path d="M0-104C14-88 23-68 27-48H-27C-23-68-14-88 0-104Z" fill="#c3202f"/>
+     <circle cy="-14" r="15" fill="#1d1a38"/><circle cy="-14" r="10" fill="#8fb4ff"/>
+    </g>
+   </svg>  </div>
+ </section>
+ <svg class="earth" viewBox="0 -30 1600 390" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Illustration of Earth with an ancient Greek temple, ruined columns and olive trees">
+  <defs>
+   <g id="col"><path d="M-14 0H14V7H-14Z" fill="#fff6e2"/><path d="M-9 7H9L11 98H-11Z" fill="#f3e6cb"/><path d="M3 7H9L11 98H4Z" fill="#cdb48c"/><path d="M-4 9L-5 96M1 9V96" stroke="#d9c49e" stroke-width="2"/></g>
+   <g id="olive"><path d="M-4 0Q2-22-6-44L4-42Q8-20 6 0Z" fill="#6b4a32"/><g fill="#7f9a57"><circle cx="-18" cy="-52" r="20"/><circle cx="16" cy="-54" r="21"/><circle cx="0" cy="-70" r="22"/></g><g fill="#a3b978"><circle cx="-8" cy="-76" r="10"/><circle cx="-24" cy="-58" r="8"/></g></g>
+   <path id="cypress" d="M0-96Q20-40 8 0H-8Q-20-40 0-96Z" fill="#3f6b45"/>
+  </defs>
+  <path d="M0 250Q800 90 1600 250" fill="none" stroke="#a9d8ff" stroke-width="60" opacity=".22"/>
+  <path d="M0 250Q800 90 1600 250" fill="none" stroke="#c9e8ff" stroke-width="24" opacity=".35"/>
+  <path d="M0 250Q800 90 1600 250V360H0Z" fill="#2272b8"/>
+  <path d="M440 181Q800 159 1160 181C1190 214 1110 218 1080 238S1010 226 980 252S900 246 880 288S820 270 790 262S700 286 660 256S560 256 540 226S420 214 440 181Z" fill="#8a9a55"/>
+  <path d="M560 178Q800 163 1040 178C1050 200 960 204 900 212S700 212 640 206S550 196 560 178Z" fill="#c9ac72"/>
+  <path d="M0 250Q110 228 230 211C270 236 200 262 150 268S60 300 0 292ZM1600 250Q1480 226 1370 210C1330 232 1400 250 1450 262S1540 300 1600 296Z" fill="#8a9a55"/>
+  <g fill="#c9ac72"><ellipse cx="1010" cy="284" rx="34" ry="9"/><ellipse cx="1100" cy="268" rx="22" ry="7"/><ellipse cx="940" cy="318" rx="46" ry="10"/><ellipse cx="560" cy="290" rx="26" ry="8"/><ellipse cx="1210" cy="250" rx="28" ry="8"/></g>
+  <g fill="none" stroke="#8cc8ee" stroke-width="4" stroke-linecap="round"><path d="M300 262q14-9 28 0t28 0M390 312q14-9 28 0t28 0M700 326q14-9 28 0t28 0M1180 306q14-9 28 0t28 0M1310 268q14-9 28 0t28 0"/></g>
+  <use href="#cypress" x="612" y="180"/><use href="#cypress" x="990" y="180"/>
+  <path d="M662 78H938V168H662Z" fill="#5b4a5e"/>
+  <use href="#col" x="672" y="70"/><use href="#col" x="723.2" y="70"/><use href="#col" x="774.4" y="70"/><use href="#col" x="825.6" y="70"/><use href="#col" x="876.8" y="70"/><use href="#col" x="928" y="70"/>
+  <path d="M652 48H948V70H652Z" fill="#f3e6cb"/><path d="M652 63H948V70H652Z" fill="#cdb48c"/>
+  <path d="M670 50h12v12h-12zM719 50h12v12h-12zM768 50h12v12h-12zM820 50h12v12h-12zM869 50h12v12h-12zM918 50h12v12h-12z" fill="#2f63d8"/>
+  <path d="M642 48L800-14L958 48Z" fill="#fff6e2"/><path d="M688 41L800-3L912 41Z" fill="#cdb48c"/><circle cx="800" cy="24" r="11" fill="#ffd23c"/>
+  <path d="M650 168H950V176H650Z" fill="#fff6e2"/><path d="M638 176H962V184H638Z" fill="#e6d5b2"/><path d="M626 184H974V193H626Z" fill="#cdb48c"/>
+  <use href="#olive" x="575" y="192"/><use href="#olive" x="1030" y="192"/><use href="#olive" x="1120" y="190"/>
+  <use href="#col" x="480" y="90"/><path d="M516 190V132L524 124L531 134L538 128V190Z" fill="#f3e6cb"/><path d="M530 133L538 128V190H531Z" fill="#cdb48c"/><path d="M456 184H548V194H456Z" fill="#e6d5b2"/>
+  <g transform="translate(1068 194) rotate(-4)"><rect y="-16" width="34" height="16" rx="3" fill="#f3e6cb"/><path d="M0-6H34V0H0Z" fill="#cdb48c"/></g>
+ </svg>
+ <div class="key" aria-hidden="true"></div>
 </main>
 
-<footer class="band">
- <div class="in row" style="justify-content:space-between">
-  <p>The drawings are illustrations. The robot photo and videos show real builds.</p>
-  <a class="btn" href="https://github.com/lloydjoshua1445-blip">See all code on GitHub</a>
- </div>
-</footer>
+<footer><div class="in">Lloyd Zamora. The drawings are illustrations; the robot photo and videos show real builds.</div></footer>
 
 <script>
 {
@@ -285,6 +426,15 @@ $('sig').addEventListener('click',()=>{
  signal=!signal; clearTimeout(timer);
  $('sig').textContent=signal?'Cut the signal':'Restore the signal';
  if(signal) update(); else timer=setTimeout(()=>{ armed=false; update(); },250);
+});
+// Project filter
+const tabs=[...document.querySelectorAll('[data-f]')];
+for(const b of tabs) b.addEventListener('click',()=>{
+ for(const o of tabs){ o.classList.toggle('on',o===b); o.setAttribute('aria-pressed',o===b); }
+ for(const c of document.querySelectorAll('[data-k]')){
+  c.hidden=b.dataset.f!=='all'&&!c.dataset.k.split(' ').includes(b.dataset.f);
+  if(c.hidden) c.querySelector('video')?.pause();
+ }
 });
 }
 </script>
