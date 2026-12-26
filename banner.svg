@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="lloydjoshua1445-blip: robots, drones and embedded C++">
+  <rect width="1200" height="300" rx="16" fill="#0d1117"/>
+  <g fill="none" stroke="#2f81f7" stroke-width="3" opacity="0.55">
+    <path d="M1200 60H1010L970 100H900"/>
+    <path d="M1200 110H1060L1020 150H860"/>
+    <path d="M1200 160H1090L1050 200H930"/>
+    <path d="M1200 210H1130L1090 250H880"/>
+  </g>
+  <g fill="#0d1117" stroke="#3fb950" stroke-width="4">
+    <circle cx="892" cy="100" r="8"/>
+    <circle cx="852" cy="150" r="8"/>
+    <circle cx="922" cy="200" r="8"/>
+    <circle cx="872" cy="250" r="8"/>
+  </g>
+  <rect x="64" y="84" width="6" height="132" fill="#3fb950"/>
+  <text x="96" y="142" fill="#f0f6fc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="700">lloydjoshua1445-blip</text>
+  <text x="96" y="200" fill="#9da7b3" font-family="Consolas, Menlo, monospace" font-size="28">Robots, drones and embedded C++</text>
+</svg>
