@@ -45,9 +45,11 @@ button:hover,.btn:hover,button.on{background:var(--yellow);color:var(--ink);bord
 .hero svg{display:block;width:100%;height:auto}
 .line{font-size:clamp(21px,2.3vw,27px);line-height:1.25;font-weight:600;text-wrap:balance}
 .pad{justify-content:center;margin-top:8px}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 28px;margin:0}
-dt,dd{padding:11px 0;border-top:1px solid var(--rule);margin:0}
-dt{font-weight:600}
+dl{margin:0;background:var(--card);border:1px solid #6d66a0;border-radius:6px}
+dl div{display:flex;justify-content:space-between;gap:24px;padding:14px 22px}
+dl div+div{border-top:1px solid var(--rule)}
+dd{margin:0;text-align:right;font-weight:600;text-wrap:balance}
+dt{color:#bdb9dc;flex:none}
 .work{background:#171430}
 figure{margin:0}
 img{display:block;width:100%;height:auto;border-radius:8px}
@@ -65,9 +67,10 @@ figcaption{font-size:15px;margin-top:10px}
 label{font-weight:600;display:block}
 input[type=range]{width:100%;height:44px;accent-color:var(--yellow);margin:0}
 output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:36px}
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:32px}
-.skills ul{list-style:none;padding:0;margin-top:12px}
-.skills li{padding:7px 0;border-top:1px solid var(--rule)}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}
+.skills>div{background:var(--card);border-top:4px solid var(--c);padding:24px}
+.skills ul{list-style:none;padding:0;margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.skills li{padding:4px 14px;border:2px solid var(--c);border-radius:99px;font-size:16px}
 .contact{background:linear-gradient(#0d0b1f00,#17255c);padding-bottom:24px}
 .earth{display:block;width:100%;height:max(300px,24.4vw);background:linear-gradient(#17255c,#4f8fd6)}
 .key{height:28px;background:#123a72 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28'%3E%3Cpath d='M0 24H40M0 4H40M6 24V10H32V18H16' fill='none' stroke='%23ffd23c' stroke-width='3'/%3E%3C/svg%3E") repeat-x center}
@@ -81,7 +84,7 @@ footer{background:var(--sky);padding:24px max(5vw,16px);font-size:15px}
 }
 @media(max-width:640px){
  nav{gap:0 15px}nav a{font-size:15px}nav a:first-child{flex-basis:100%;font-size:17px}
- .cards{grid-template-columns:minmax(0,1fr)}
+ .cards,.skills{grid-template-columns:minmax(0,1fr)}
  
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -111,6 +114,7 @@ footer{background:var(--sky);padding:24px max(5vw,16px);font-size:15px}
     <p>Electrical engineering student at CSU Northridge, class of 2028.</p>
     <div class="row">
      <a class="btn fill" href="#projects">See my projects</a>
+     <a class="btn" href="resume.pdf">Resume</a>
      <a class="btn" href="https://www.linkedin.com/in/lloyd-zamora-16bb9b435/">LinkedIn</a>
      <a class="btn" href="https://github.com/lloydjoshua1445-blip">GitHub</a>
     </div>
@@ -161,15 +165,16 @@ footer{background:var(--sky);padding:24px max(5vw,16px);font-size:15px}
   <div class="in two top">
    <div class="stack">
     <h2>About me</h2>
-    <p>I'm studying electrical engineering at CSU Northridge, after earning an associate degree in computer science at Crafton Hills College. That mix is what I enjoy most: writing the code, then wiring up the hardware it runs on.</p>
-    <p>I program VEX robots in C++. I also repair computers and electronics, solder and weld.</p>
+    <p>I'm an electrical engineering student at CSUN, and I love it. I love designing robots and making electronic hardware.</p>
+    <p>I'd love to do internships and co-ops, because every project is a learning experience for me.</p>
    </div>
    <dl>
-    <dt>School</dt><dd>CSU Northridge</dd>
-    <dt>Degree</dt><dd>B.S. Electrical Engineering</dd>
-    <dt>Before that</dt><dd>A.S. Computer Science, Crafton Hills College, 2026</dd>
-    <dt>Working on</dt><dd>ESP32 drone motor control</dd>
-    <dt>Languages</dt><dd>English, Tagalog, Spanish, Japanese</dd>
+    <div><dt>School</dt><dd>CSUN</dd></div>
+    <div><dt>Major</dt><dd>Electrical Engineering</dd></div>
+    <div><dt>Associate degree</dt><dd>Computer Science, Crafton Hills College</dd></div>
+    <div><dt>Focus</dt><dd>Robotics, Embedded Systems, Electronics</dd></div>
+    <div><dt>Tools</dt><dd>KiCad, Onshape, AutoCAD, C++, Python</dd></div>
+    <div><dt>Languages</dt><dd>English, Tagalog, Spanish, Japanese</dd></div>
    </dl>
   </div>
  </section>
@@ -298,10 +303,10 @@ footer{background:var(--sky);padding:24px max(5vw,16px);font-size:15px}
   <div class="in">
    <h2>Skills</h2>
    <div class="skills">
-    <div><h3>Programming</h3><ul><li>C++</li><li>Python</li><li>LaTeX</li><li>Machine learning</li></ul></div>
-    <div><h3>Hardware</h3><ul><li>Circuits</li><li>Soldering</li><li>Welding</li><li>Computer and electronics repair</li></ul></div>
-    <div><h3>Boards and robots</h3><ul><li>ESP32</li><li>Arduino</li><li>VEX V5</li><li>Motors, ESCs and servos</li></ul></div>
-    <div><h3>Design and tools</h3><ul><li>KiCad</li><li>Onshape</li><li>AutoCAD</li><li>GitHub and VS Code</li></ul></div>
+    <div style="--c:#8fb4ff"><h3>Programming</h3><ul><li>C++</li><li>Python</li><li>LaTeX</li><li>Machine learning</li></ul></div>
+    <div style="--c:#ffb45e"><h3>Hardware</h3><ul><li>Circuits</li><li>Soldering</li><li>Welding</li><li>Computer repair</li><li>Electronics repair</li><li>Troubleshooting</li></ul></div>
+    <div style="--c:#7fd6a4"><h3>Boards and robots</h3><ul><li>ESP32</li><li>Arduino</li><li>VEX V5</li><li>Brushless motors</li><li>ESCs</li><li>Servos</li><li>Pneumatics</li></ul></div>
+    <div style="--c:#f59ac0"><h3>Design and tools</h3><ul><li>KiCad</li><li>Onshape</li><li>AutoCAD</li><li>GitHub</li><li>VS Code</li><li>PlatformIO</li><li>PROS</li><li>EZ-Template</li></ul></div>
    </div>
   </div>
  </section>
@@ -324,7 +329,8 @@ footer{background:var(--sky);padding:24px max(5vw,16px);font-size:15px}
    <p>Email is the best way to reach me.</p>
    <div class="row">
     <a class="btn fill" href="mailto:lloyd.joshua1445@gmail.com">lloyd.joshua1445@gmail.com</a>
-    <a class="btn" href="https://www.linkedin.com/in/lloyd-zamora-16bb9b435/">LinkedIn</a>
+    <a class="btn" href="resume.pdf">Resume</a>
+     <a class="btn" href="https://www.linkedin.com/in/lloyd-zamora-16bb9b435/">LinkedIn</a>
      <a class="btn" href="https://github.com/lloydjoshua1445-blip">GitHub</a>
    </div>
    </div>
