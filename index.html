@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lloydjoshua1445-blip robotics</title>
+<meta name="description" content="VEX V5 robots, ESP32 wireless control and Arduino projects, written in C++.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c3202f'/%3E%3Ccircle cx='10' cy='22' r='5' fill='%23fff'/%3E%3Ccircle cx='23' cy='22' r='5' fill='%23fff'/%3E%3Cpath d='M8 14L24 7' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#c3202f;--blue:#1b48b0;--ink:#17191d;--tile:#c4c8cb;--steel:#e3e7ea;--yellow:#ffd23c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Saira,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.05;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px);line-height:1.08;font-weight:700;text-wrap:balance}
+h3{font-size:25px;line-height:1.2;font-weight:700}
+p{max-width:62ch}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+.stack>*+*{margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button,.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;font:600 16px Saira,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;user-select:none}
+.btn.fill{background:#fff;color:var(--ink);border-color:#fff}
+button:hover,.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero{background:linear-gradient(var(--red) 0 78%,var(--tile) 78%);color:#fff;padding-top:12px;padding-bottom:36px}
+.hero .two{margin-top:12px}
+.hero svg{display:block;width:100%;height:auto}
+.pad{color:var(--ink);justify-content:center;margin-top:8px}
+.small{font-size:15px}
+.robots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:40px}
+.robots article{border-top:6px solid var(--red);padding-top:20px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:20px 0}
+dt{font-weight:600}dd{margin:0}
+.radio{background:var(--blue);color:#fff}
+.radio svg{display:block;width:min(100%,360px);margin:auto}
+label{font-weight:600;display:block}
+input[type=range]{width:100%;height:44px;accent-color:var(--yellow);margin:0}
+output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:36px}
+.arm{background:var(--tile)}
+.arm svg{display:block;width:100%;height:auto}
+footer{background:var(--ink);color:#fff}
+@media(max-width:480px){nav a:first-child{flex-basis:100%}}
+@media(max-width:760px){
+ .two,.robots{grid-template-columns:minmax(0,1fr)}
+ .hero{background:linear-gradient(var(--red) 0 calc(100% - 150px),var(--tile) calc(100% - 150px))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band hero" id="top">
+ <div class="in">
+  <nav aria-label="Main">
+   <a href="#top">lloydjoshua1445-blip</a>
+   <a href="#robots">Robots</a>
+   <a href="#wireless">Wireless</a>
+   <a href="#arm">Servo arm</a>
+  </nav>
+  <div class="two">
+   <div class="stack">
+    <h1>I write C++ for robots</h1>
+    <p>Two VEX V5 robots, a wireless motor controller for a drone, and a five-finger servo arm.</p>
+    <div class="row">
+     <a class="btn fill" href="#robots">See the projects</a>
+     <a class="btn" href="https://github.com/lloydjoshua1445-blip">GitHub</a>
+    </div>
+   </div>
+   <div>
+    <svg viewBox="70 0 550 420" role="img" aria-label="Illustration of a wheeled robot with a lift and a claw">
+     <ellipse cx="290" cy="402" rx="215" ry="11" fill="#8d9297"/>
+     <path d="M170 300V130h24v170M212 300V130h24v170" fill="#aeb6bc"/>
+     <path d="M188 130h6v170h-6zM230 130h6v170h-6z" fill="#7c858c"/>
+     <g stroke-linecap="round">
+      <line id="a1" x1="203" y1="150" x2="473" y2="150" stroke="#e3e7ea" stroke-width="18"/>
+      <line id="a2" x1="203" y1="200" x2="473" y2="200" stroke="#b9c1c7" stroke-width="18"/>
+     </g>
+     <g fill="#17191d"><circle cx="203" cy="150" r="7"/><circle cx="203" cy="200" r="7"/></g>
+     <g id="end" transform="translate(473 150)">
+      <rect x="-13" y="-16" width="26" height="82" rx="5" fill="#e3e7ea"/>
+      <rect x="5" y="-16" width="8" height="82" rx="4" fill="#929ba2"/>
+      <circle r="6" fill="#17191d"/><circle cy="50" r="6" fill="#17191d"/>
+      <rect x="13" y="10" width="34" height="30" rx="4" fill="#17191d"/>
+      <path id="j1" d="M40 18L66 -8H112V5H72L50 27Z" fill="#ffd23c" transform="rotate(0 44 20)"/>
+      <path id="j2" d="M40 32L66 58H112V45H72L50 23Z" fill="#e0aa12" transform="rotate(0 44 30)"/>
+     </g>
+     <rect x="112" y="292" width="310" height="58" rx="6" fill="#e3e7ea"/>
+     <path d="M112 330h310v14a6 6 0 0 1-6 6H118a6 6 0 0 1-6-6z" fill="#9da6ad"/>
+     <g fill="#717a81"><circle cx="132" cy="311" r="5"/><circle cx="160" cy="311" r="5"/><circle cx="374" cy="311" r="5"/><circle cx="402" cy="311" r="5"/></g>
+     <rect x="258" y="248" width="104" height="60" rx="6" fill="#17191d"/><rect x="268" y="257" width="70" height="42" rx="2" fill="#8fb4ff"/>
+     <g id="wheels"></g>
+    </svg>
+    <div class="row pad">
+     <button id="up" type="button">Lift up</button>
+     <button id="down" type="button">Lift down</button>
+     <button id="claw" type="button" aria-pressed="false">Close claw</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band" id="robots">
+  <div class="in">
+   <h2>Two robots for VEX V5</h2>
+   <div class="robots">
+    <article>
+     <h3>CSUN Robot 1</h3>
+     <dl>
+      <dt>Drive</dt><dd>Eight motors, tank control</dd>
+      <dt>Lift</dt><dd>Four motors, with software limits that stop it at the top and bottom</dd>
+      <dt>Autonomous</dt><dd>A test routine that drives, turns, swings and cycles the lift</dd>
+     </dl>
+     <a href="https://github.com/lloydjoshua1445-blip/CSUNROBOT_1_UPDATED">Robot 1 code</a>
+    </article>
+    <article>
+     <h3>CSUN Robot 2</h3>
+     <dl>
+      <dt>Drive</dt><dd>Six motors, tank control</dd>
+      <dt>Lift</dt><dd>Two motors, held on the controller's shoulder buttons</dd>
+      <dt>Claw</dt><dd>Pneumatic, toggled from the controller</dd>
+     </dl>
+     <a href="https://github.com/lloydjoshua1445-blip/CSUN_ROBOT_BLACK2">Robot 2 code</a>
+    </article>
+   </div>
+   <p class="small" style="margin-top:36px">Both robots are built on <a href="https://github.com/EZ-Robotics/EZ-Template">EZ-Template</a> and PROS.</p>
+  </div>
+ </section>
+
+ <section class="band radio" id="wireless">
+  <div class="in two">
+   <svg viewBox="0 0 360 360" role="img" aria-label="Illustration of a propeller on a motor">
+    <circle cx="180" cy="180" r="168" fill="#173d96"/>
+    <g id="prop">
+     <path d="M172 180C150 130 150 60 176 22C206 40 208 130 188 180Z" fill="#fff"/>
+     <path d="M188 180C210 230 210 300 184 338C154 320 152 230 172 180Z" fill="#fff"/>
+     <path d="M176 22C206 40 208 130 188 180H180C190 130 190 60 176 22ZM184 338C154 320 152 230 172 180H180C170 230 170 300 184 338Z" fill="#b9c9f2"/>
+    </g>
+    <circle cx="180" cy="180" r="27" fill="#17191d"/><circle cx="180" cy="180" r="10" fill="#ffd23c"/>
+   </svg>
+   <div class="stack">
+    <h2>Lose the signal and the motor stops</h2>
+    <p>Two ESP32 boards talk over ESP-NOW. One reads a joystick and sends the throttle. The other drives a brushed motor, and shuts it off if nothing arrives for 250 milliseconds.</p>
+    <p>It won't restart until the throttle returns to zero. Try it:</p>
+    <div>
+     <label for="thr">Throttle</label>
+     <input id="thr" type="range" min="0" max="255" value="0">
+     <output id="state" for="thr">Armed, motor off</output>
+    </div>
+    <button id="sig" type="button">Cut the signal</button>
+    <p class="row"><a href="https://github.com/lloydjoshua1445-blip/Arduino_Drone">Receiver code</a><a href="https://github.com/lloydjoshua1445-blip/Controller_To_Arduino">Controller code</a></p>
+   </div>
+  </div>
+ </section>
+
+ <section class="band arm" id="arm">
+  <div class="in two">
+   <div class="stack">
+    <h2>Five servos, one for each finger</h2>
+    <p>An Arduino UNO R4 Minima moves all five fingers of the arm together, back and forth, once a second.</p>
+    <a href="https://github.com/lloydjoshua1445-blip/Servo-Arm">Servo arm code</a>
+   </div>
+   <svg viewBox="0 0 520 300" role="img" aria-label="Illustration of a mechanical hand with five fingers">
+    <g fill="#fff"><rect x="150" y="62" width="38" height="130" rx="19"/><rect x="204" y="26" width="38" height="166" rx="19"/><rect x="258" y="14" width="38" height="178" rx="19"/><rect x="312" y="34" width="38" height="158" rx="19"/><rect x="66" y="150" width="38" height="120" rx="19" transform="translate(36 8) rotate(-42 85 210)"/></g>
+    <g fill="#959ca1"><rect x="150" y="120" width="38" height="7"/><rect x="204" y="98" width="38" height="7"/><rect x="258" y="92" width="38" height="7"/><rect x="312" y="104" width="38" height="7"/></g>
+    <path d="M140 178H360V262Q360 300 322 300H178Q140 300 140 262Z" fill="#17191d"/>
+    <g fill="#1b48b0"><rect x="150" y="186" width="38" height="46" rx="4"/><rect x="204" y="186" width="38" height="46" rx="4"/><rect x="258" y="186" width="38" height="46" rx="4"/><rect x="312" y="186" width="38" height="46" rx="4"/><rect x="150" y="244" width="46" height="38" rx="4"/></g>
+    <g fill="#fff"><circle cx="169" cy="202" r="8"/><circle cx="223" cy="202" r="8"/><circle cx="277" cy="202" r="8"/><circle cx="331" cy="202" r="8"/><circle cx="166" cy="263" r="8"/></g>
+   </svg>
+  </div>
+ </section>
+</main>
+
+<footer class="band">
+ <div class="in row" style="justify-content:space-between">
+  <p>Drawings are illustrations, not photos of the real builds.</p>
+  <a class="btn" href="https://github.com/lloydjoshua1445-blip">See all code on GitHub</a>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion:reduce)');
+$('wheels').innerHTML=[160,267,374].map(x=>`<circle cx="${x}" cy="360" r="40" fill="#17191d"/><circle cx="${x}" cy="360" r="24" fill="#aeb6bc"/><path d="M${x-24} 360a24 24 0 0 0 48 0z" fill="#7c858c"/><circle cx="${x}" cy="360" r="7" fill="#17191d"/>`).join('');
+
+// Lift: hold a button to move, like the robot's own controls. Stops at both limits.
+let angle=0, dir=0, last=0;
+const drawLift=()=>{
+ const r=angle*Math.PI/180, x=203+270*Math.cos(r), y=270*Math.sin(r);
+ $('a1').setAttribute('x2',x); $('a1').setAttribute('y2',150+y);
+ $('a2').setAttribute('x2',x); $('a2').setAttribute('y2',200+y);
+ $('end').setAttribute('transform',`translate(${x} ${150+y})`);
+};
+const lift=t=>{
+ if(!dir) return;
+ angle=Math.max(-26,Math.min(30,angle+dir*Math.min(50,t-last)*.045)); last=t;
+ drawLift(); requestAnimationFrame(lift);
+};
+const go=d=>{ const idle=!dir; dir=d; if(d&&idle){ last=performance.now(); requestAnimationFrame(lift); } };
+for(const [id,d] of [['up',-1],['down',1]]){
+ const b=$(id);
+ b.addEventListener('pointerdown',e=>{ b.setPointerCapture(e.pointerId); go(d); });
+ for(const ev of ['pointerup','pointercancel','lostpointercapture','blur']) b.addEventListener(ev,()=>go(0));
+ b.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); go(d); } });
+ b.addEventListener('keyup',()=>go(0));
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+}
+let shut=false;
+$('claw').addEventListener('click',()=>{
+ shut=!shut;
+ $('j1').setAttribute('transform',`rotate(${shut?16:0} 44 20)`);
+ $('j2').setAttribute('transform',`rotate(${shut?-16:0} 44 30)`);
+ $('claw').textContent=shut?'Open claw':'Close claw';
+ $('claw').setAttribute('aria-pressed',shut);
+});
+
+// Same rules as the receiver: 250 ms timeout, then zero throttle to re-arm.
+let signal=true, armed=true, spin=0, prev=0, running=false, timer;
+const pwm=()=>armed?+$('thr').value:0;
+const turn=t=>{
+ const p=pwm();
+ if(!p||calm.matches){ running=false; return; }
+ spin=(spin+Math.min(50,t-prev)*p*.0022)%360; prev=t;
+ $('prop').setAttribute('transform',`rotate(${spin} 180 180)`);
+ requestAnimationFrame(turn);
+};
+const update=()=>{
+ const v=+$('thr').value;
+ if(signal&&!armed&&v===0) armed=true;
+ $('state').textContent=!armed?(signal?'Return throttle to zero':'Signal lost, motor off'):v?`Motor at ${Math.round(v/2.55)}%`:'Armed, motor off';
+ if(pwm()&&!running&&!calm.matches){ running=true; prev=performance.now(); requestAnimationFrame(turn); }
+};
+$('thr').addEventListener('input',update);
+$('sig').addEventListener('click',()=>{
+ signal=!signal; clearTimeout(timer);
+ $('sig').textContent=signal?'Cut the signal':'Restore the signal';
+ if(signal) update(); else timer=setTimeout(()=>{ armed=false; update(); },250);
+});
+}
+</script>
+</body>
+</html>
