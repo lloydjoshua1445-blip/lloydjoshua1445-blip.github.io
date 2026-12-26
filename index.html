@@ -89,6 +89,10 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
 @keyframes stepb{0%,100%{transform:translateY(-6px)}50%{transform:none}}
 @keyframes wave{to{transform:rotate(24deg)}}
 @keyframes show{from{opacity:0}}
+.sp{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bubble{pointer-events:none}
+.bubble text,.hint{font:700 21px Saira,"Segoe UI",sans-serif;text-anchor:middle}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .key{height:28px;background:#123a72 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28'%3E%3Cpath d='M0 24H40M0 4H40M6 24V10H32V18H16' fill='none' stroke='%23ffd23c' stroke-width='3'/%3E%3C/svg%3E") repeat-x center}
 .contact svg{display:block;width:min(100%,420px);margin:auto}
 @media(max-width:960px){.cards,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -330,15 +334,6 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
   </div>
  </section>
 
- <section class="band work" id="vulcan">
-  <div class="in">
-   <div class="stack">
-    <h2>Vulcan Build Labs</h2>
-    <p class="line">Mother nature evolved long before us. Let's evolve together!</p>
-    <p>Vulcan Build Labs is a place where everyone can enjoy modern age technology with nature that surrounds us. We aim to express not only our love, but your love and contributions towards making the world a better place.</p>
-   </div>
-  </div>
- </section>
  <section class="band contact" id="contact">
   <div class="in two">
    <div class="stack">
@@ -364,7 +359,7 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
     </g>
    </svg>  </div>
  </section>
- <svg class="earth" viewBox="0 -30 1600 390" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Illustration of Earth with an ancient Greek temple, olive trees and five Spartans, one of them labeled Lloyd">
+ <svg class="earth" viewBox="0 -30 1600 390" preserveAspectRatio="xMidYMin slice" role="group" aria-label="Illustration of Earth with an ancient Greek temple, olive trees and five Spartans, one of them labeled Lloyd">
   <defs>
    <g id="col"><path d="M-14 0H14V7H-14Z" fill="#fff6e2"/><path d="M-9 7H9L11 98H-11Z" fill="#f3e6cb"/><path d="M3 7H9L11 98H4Z" fill="#cdb48c"/><path d="M-4 9L-5 96M1 9V96" stroke="#d9c49e" stroke-width="2"/></g>
    <g id="olive"><path d="M-4 0Q2-22-6-44L4-42Q8-20 6 0Z" fill="#6b4a32"/><g fill="#7f9a57"><circle cx="-18" cy="-52" r="20"/><circle cx="16" cy="-54" r="21"/><circle cx="0" cy="-70" r="22"/></g><g fill="#a3b978"><circle cx="-8" cy="-76" r="10"/><circle cx="-24" cy="-58" r="8"/></g></g>
@@ -379,6 +374,7 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
     <path d="M-11-66A11 12 0 0 1 11-66V-55L4-52V-60H-4V-52L-11-55Z" fill="#e0ad4a"/><path d="M-7-67H7V-62H2V-52H-2V-62H-7Z" fill="#2a1a16"/><path d="M5-76A11 12 0 0 1 11-66V-55L7-53.5V-67Z" fill="#a87726"/>
    </g>
    <g id="spartan">
+    <rect x="-30" y="-100" width="58" height="104" fill="none" pointer-events="all"/>
     <use href="#body"/><g class="leg"><use href="#shin" x="-6"/></g><g class="leg b"><use href="#shin" x="6"/></g><use href="#torso"/>
     <path d="M-13-72Q0-98 13-72Q0-84-13-72Z" fill="#c3202f"/>
     <path d="M20 0V-86" stroke="#7a5232" stroke-width="3"/><path d="M20-100L24-86H16Z" fill="#dfe2e8"/><path d="M11-51L20-40" stroke="#c98f68" stroke-width="6" stroke-linecap="round"/>
@@ -392,7 +388,7 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
   <path d="M560 178Q800 163 1040 178C1050 200 960 204 900 212S700 212 640 206S550 196 560 178Z" fill="#c9ac72"/>
   <path d="M0 250Q110 228 230 211C270 236 200 262 150 268S60 300 0 292ZM1600 250Q1480 226 1370 210C1330 232 1400 250 1450 262S1540 300 1600 296Z" fill="#8a9a55"/>
   <g fill="#c9ac72"><ellipse cx="1010" cy="284" rx="34" ry="9"/><ellipse cx="1100" cy="268" rx="22" ry="7"/><ellipse cx="940" cy="318" rx="46" ry="10"/><ellipse cx="560" cy="290" rx="26" ry="8"/><ellipse cx="1210" cy="250" rx="28" ry="8"/></g>
-  <g fill="none" stroke="#8cc8ee" stroke-width="4" stroke-linecap="round"><path d="M300 262q14-9 28 0t28 0M390 312q14-9 28 0t28 0M700 326q14-9 28 0t28 0M1180 306q14-9 28 0t28 0M1310 268q14-9 28 0t28 0"/></g>
+  <g fill="none" stroke="#8cc8ee" stroke-width="4" stroke-linecap="round"><path d="M300 262q14-9 28 0t28 0M390 312q14-9 28 0t28 0M600 322q14-9 28 0t28 0M1180 306q14-9 28 0t28 0M1310 268q14-9 28 0t28 0"/></g>
   <use href="#cypress" x="612" y="180"/><use href="#cypress" x="990" y="180"/>
   <path d="M662 78H938V168H662Z" fill="#5b4a5e"/>
   <use href="#col" x="672" y="70"/><use href="#col" x="723.2" y="70"/><use href="#col" x="774.4" y="70"/><use href="#col" x="825.6" y="70"/><use href="#col" x="876.8" y="70"/><use href="#col" x="928" y="70"/>
@@ -403,18 +399,22 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
   <use href="#olive" x="575" y="192"/><use href="#olive" x="1030" y="192"/><use href="#olive" x="1120" y="190"/>
   <use href="#col" x="480" y="90"/><path d="M516 190V132L524 124L531 134L538 128V190Z" fill="#f3e6cb"/><path d="M530 133L538 128V190H531Z" fill="#cdb48c"/><path d="M456 184H548V194H456Z" fill="#e6d5b2"/>
   <g transform="translate(1068 194) rotate(-4)"><rect y="-16" width="34" height="16" rx="3" fill="#f3e6cb"/><path d="M0-6H34V0H0Z" fill="#cdb48c"/></g>
-  <use class="sp" href="#spartan" style="--x:640px;--y:234px;--d:0s"/>
-  <use class="sp" href="#spartan" style="--x:960px;--y:234px;--d:.5s"/>
-  <use class="sp" href="#spartan" style="--x:718px;--y:242px;--d:1s"/>
-  <use class="sp" href="#spartan" style="--x:882px;--y:242px;--d:1.5s"/>
-  <g class="sp" style="--x:800px;--y:254px;--d:2.3s;--s:1.15">
+  <use class="sp" role="button" tabindex="0" aria-label="Spartan, say hello" href="#spartan" style="--x:640px;--y:234px;--d:0s"/>
+  <use class="sp" role="button" tabindex="0" aria-label="Spartan, say hello" href="#spartan" style="--x:960px;--y:234px;--d:.5s"/>
+  <use class="sp" role="button" tabindex="0" aria-label="Spartan, say hello" href="#spartan" style="--x:718px;--y:242px;--d:1s"/>
+  <use class="sp" role="button" tabindex="0" aria-label="Spartan, say hello" href="#spartan" style="--x:882px;--y:242px;--d:1.5s"/>
+  <g class="sp" role="button" tabindex="0" aria-label="Lloyd the Spartan, say hello" style="--x:800px;--y:254px;--d:2.3s;--s:1.15">
+   <rect x="-30" y="-100" width="58" height="104" fill="none" pointer-events="all"/>
    <use href="#body"/><g class="leg"><use href="#shin" x="-6"/></g><g class="leg b"><use href="#shin" x="6"/></g><use href="#torso"/>
    <path d="M-14-72Q0-102 14-72Q0-84-14-72Z" fill="#ffd23c"/>
    <g class="wave"><path d="M12-51L24-60L25-76" fill="none" stroke="#c98f68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
    <circle cx="-12" cy="-37" r="16" fill="#ffd23c"/><circle cx="-12" cy="-37" r="13" fill="#2f63d8"/><text x="-12" y="-32" text-anchor="middle" font-family="Saira,sans-serif" font-weight="700" font-size="14" fill="#fff">LZ</text>
    <g class="tag"><rect x="-26" y="-120" width="52" height="21" rx="5" fill="#171430"/><text y="-104.5" text-anchor="middle" font-family="Saira,sans-serif" font-weight="700" font-size="15" fill="#ffd23c">Lloyd</text></g>
   </g>
+  <text class="hint" x="800" y="346" fill="#fff">Press a Spartan</text>
+  <g class="bubble" visibility="hidden" aria-hidden="true"><path d="M-8-10L0 0L8-10Z" fill="#fff"/><rect y="-44" height="35" rx="8" fill="#fff"/><text y="-19" fill="#17191d"></text></g>
  </svg>
+ <p class="said" role="status"></p>
  <div class="key" aria-hidden="true"></div>
 </main>
 
@@ -535,6 +535,37 @@ for(const b of tabs) b.addEventListener('click',()=>{
    else if(!e.isIntersecting){land.classList.remove('march');land.classList.add('wait')}
   },{threshold:[0,.55]}).observe(land);
  }
+}
+// Press a Spartan: he says hello, switching between English and Greek
+{
+ const land=document.querySelector('.earth'), bubble=land.querySelector('.bubble'), said=document.querySelector('.said');
+ const [tail,box]=bubble.querySelectorAll('path,rect'), text=bubble.querySelector('text');
+ const lines=[
+  [['Hello!','en'],['\u0393\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5!','el']],
+  [['\u03a7\u03b1\u03af\u03c1\u03b5\u03c4\u03b5!','el'],['Welcome!','en']],
+  [['\u0393\u03b5\u03b9\u03b1 \u03c3\u03b1\u03c2!','el'],['Hi there!','en']],
+  [['Greetings!','en'],['\u039a\u03b1\u03bb\u03b7\u03bc\u03ad\u03c1\u03b1!','el']],
+  [["Hi, I'm Lloyd!",'en'],['\u0393\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5, \u03b5\u03af\u03bc\u03b1\u03b9 \u03bf Lloyd!','el']]
+ ];
+ let who=null, until=0;
+ const follow=()=>{
+  if(!who||performance.now()>until||land.classList.contains('wait')){who=null;bubble.setAttribute('visibility','hidden');return}
+  const r=who.getBoundingClientRect(), at=new DOMPoint(r.left+r.width/2,r.top).matrixTransform(land.getScreenCTM().inverse());
+  bubble.setAttribute('transform',`translate(${at.x} ${at.y-4})`); requestAnimationFrame(follow);
+ };
+ land.querySelectorAll('.sp').forEach((man,i)=>{
+  let turn=0;
+  const hello=()=>{
+   const [words,lang]=lines[i][turn++%2], idle=!who;
+   text.textContent=said.textContent=words; text.setAttribute('lang',lang); said.lang=lang;
+   bubble.setAttribute('visibility','visible');
+   const w=text.getComputedTextLength()+28; box.setAttribute('x',-w/2); box.setAttribute('width',w);
+   who=man; until=performance.now()+2600; if(idle)follow();
+   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)man.animate({translate:['0 0','0 -14px','0 0']},{duration:380,easing:'ease-out'});
+  };
+  man.addEventListener('click',hello);
+  man.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hello()}});
+ });
 }
 </script>
 </body>
