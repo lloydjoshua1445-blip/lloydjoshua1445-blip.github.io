@@ -42,6 +42,13 @@ button:hover,.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)
 .robots article{border-top:6px solid var(--red);padding-top:20px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:20px 0}
 dt{font-weight:600}dd{margin:0}
+.clip{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.clip>div{flex:1 1 230px}
+video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:var(--ink);border-radius:8px}
+.clip video{flex:0 1 230px;width:230px}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:8px}
+figcaption{font-size:15px;margin-top:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:center}
 .radio{background:var(--blue);color:#fff}
 .radio svg{display:block;width:min(100%,360px);margin:auto}
 label{font-weight:600;display:block}
@@ -114,9 +121,21 @@ footer{background:var(--ink);color:#fff}
 <main>
  <section class="band" id="robots">
   <div class="in">
-   <h2>Two robots for VEX V5</h2>
+   <div class="two">
+    <div class="stack">
+     <h2>Two robots for VEX V5</h2>
+     <p>Both are built on <a href="https://github.com/EZ-Robotics/EZ-Template">EZ-Template</a> and PROS.</p>
+    </div>
+    <figure>
+     <img src="robots.jpg" width="835" height="629" alt="Two black and silver VEX robots with CSUNR plates, side by side behind two game controllers">
+     <figcaption>CSUNR robots and their controllers</figcaption>
+    </figure>
+   </div>
    <div class="robots">
     <article>
+     <div class="clip">
+     <video controls muted playsinline preload="none" poster="robot1.jpg" width="720" height="1280" aria-label="Robot 1 raising and lowering its lift"><source src="robot1.mp4" type="video/mp4"></video>
+     <div>
      <h3>CSUN Robot 1</h3>
      <dl>
       <dt>Drive</dt><dd>Eight motors, tank control</dd>
@@ -124,8 +143,13 @@ footer{background:var(--ink);color:#fff}
       <dt>Autonomous</dt><dd>A test routine that drives, turns, swings and cycles the lift</dd>
      </dl>
      <a href="https://github.com/lloydjoshua1445-blip/CSUNROBOT_1_UPDATED">Robot 1 code</a>
+     </div>
+     </div>
     </article>
     <article>
+     <div class="clip">
+     <video controls muted playsinline preload="none" poster="robot2.jpg" width="720" height="1280" aria-label="Robot 2 driving, raising its lift and moving its claw"><source src="robot2.mp4" type="video/mp4"></video>
+     <div>
      <h3>CSUN Robot 2</h3>
      <dl>
       <dt>Drive</dt><dd>Six motors, tank control</dd>
@@ -133,14 +157,16 @@ footer{background:var(--ink);color:#fff}
       <dt>Claw</dt><dd>Pneumatic, toggled from the controller</dd>
      </dl>
      <a href="https://github.com/lloydjoshua1445-blip/CSUN_ROBOT_BLACK2">Robot 2 code</a>
+     </div>
+     </div>
     </article>
    </div>
-   <p class="small" style="margin-top:36px">Both robots are built on <a href="https://github.com/EZ-Robotics/EZ-Template">EZ-Template</a> and PROS.</p>
   </div>
  </section>
 
  <section class="band radio" id="wireless">
   <div class="in two">
+   <div class="pair">
    <svg viewBox="0 0 360 360" role="img" aria-label="Illustration of a propeller on a motor">
     <circle cx="180" cy="180" r="168" fill="#173d96"/>
     <g id="prop">
@@ -150,6 +176,8 @@ footer{background:var(--ink);color:#fff}
     </g>
     <circle cx="180" cy="180" r="27" fill="#17191d"/><circle cx="180" cy="180" r="10" fill="#ffd23c"/>
    </svg>
+   <video controls muted playsinline preload="none" poster="motor.jpg" width="720" height="1280" aria-label="A joystick and a small motor wired to breadboards"><source src="motor.mp4" type="video/mp4"></video>
+   </div>
    <div class="stack">
     <h2>Lose the signal and the motor stops</h2>
     <p>Two ESP32 boards talk over ESP-NOW. One reads a joystick and sends the throttle. The other drives a brushed motor, and shuts it off if nothing arrives for 250 milliseconds.</p>
@@ -185,7 +213,7 @@ footer{background:var(--ink);color:#fff}
 
 <footer class="band">
  <div class="in row" style="justify-content:space-between">
-  <p>Drawings are illustrations, not photos of the real builds.</p>
+  <p>The drawings are illustrations. The photo and videos show real builds.</p>
   <a class="btn" href="https://github.com/lloydjoshua1445-blip">See all code on GitHub</a>
  </div>
 </footer>
