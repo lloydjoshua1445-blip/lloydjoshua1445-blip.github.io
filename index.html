@@ -64,6 +64,8 @@ img{display:block;width:100%;height:auto;border-radius:8px}
 .cards .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center}
 .wide img{border-radius:0}
 .wide .body{padding:clamp(20px,3vw,40px)}
+.wide .body .btn{padding:0 18px;margin-top:6px}
+.note{font-size:15px;color:#bdb9dc}
 .radio{background:var(--blue);color:#fff}
 .radio svg{display:block;width:min(100%,340px);margin:auto}
 label{font-weight:600;display:block}
@@ -287,6 +289,8 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
       <ul class="tags"><li>C++</li><li>Windows app</li><li>Dear ImGui</li></ul>
       <p>RFAS turns the data a rocket records into charts, a report and a flight path in 3D. It recognizes 12 kinds of sensors, such as a barometer, an accelerometer and GPS.</p>
       <p>Checked against a test flight around a 100 m square with known corners, the largest error was 1.7 cm. The picture shows a made-up example flight.</p>
+      <a class="btn fill" href="RFAS.zip" download>Download for Windows</a>
+      <p class="note">ZIP, 0.7 MB, for 64-bit Windows 10 and 11. Unzip it and open RFAS.exe. Windows may show a warning, because the app isn't signed.</p>
      </div>
     </article>
    </div>
