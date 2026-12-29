@@ -61,6 +61,9 @@ img{display:block;width:100%;height:auto;border-radius:8px}
 .body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;font-weight:600;color:#a9c3ff}
 .body a{margin-top:auto;font-weight:600;align-self:flex-start;padding:6px 0}
+.cards .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center}
+.wide img{border-radius:0}
+.wide .body{padding:clamp(20px,3vw,40px)}
 .radio{background:var(--blue);color:#fff}
 .radio svg{display:block;width:min(100%,340px);margin:auto}
 label{font-weight:600;display:block}
@@ -92,6 +95,7 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
 .contact svg{display:block;width:min(100%,420px);margin:auto}
 @media(max-width:960px){.cards,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:920px){
+ .cards .wide{grid-template-columns:minmax(0,1fr)}
  .two{grid-template-columns:minmax(0,1fr)}
  .hero .stack{padding-top:8px}
  .hero .planet{left:0}
@@ -274,6 +278,15 @@ output{font-size:30px;font-weight:700;line-height:1.2;display:block;min-height:3
       <h3>Carbon footprint calculator, 2024</h3>
       <ul class="tags"><li>C++</li><li>Built with a partner</li></ul>
       <p>Adds up how much carbon a person's habits produce and shows them the total, to raise awareness.</p>
+     </div>
+    </article>
+    <article class="wide" data-k="software electronics">
+     <img src="rfas.png" width="1164" height="781" loading="lazy" alt="The RFAS app showing a rocket's flight path in 3D, with the launch, the highest point and the landing marked">
+     <div class="body">
+      <h3>Rocket Flight Analysis System, 2026</h3>
+      <ul class="tags"><li>C++</li><li>Windows app</li><li>Dear ImGui</li><li>Built with AI help</li></ul>
+      <p>RFAS turns the data a rocket records into charts, a report and a flight path in 3D. It recognizes 12 kinds of sensors, such as a barometer, an accelerometer and GPS.</p>
+      <p>Checked against a test flight around a 100 m square with known corners, the largest error was 1.7 cm. The picture shows a made-up example flight.</p>
      </div>
     </article>
    </div>
